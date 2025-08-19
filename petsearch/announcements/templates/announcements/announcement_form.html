@@ -1,0 +1,28 @@
+{% extends "announcements/base.html" %}
+
+{% block content %}
+  <form action="" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <table>
+      {{ form.as_table }}
+
+
+
+
+
+      </table>
+      <div id="map"></div>
+      <input type="hidden" id="id_lat" name="latitude">
+        <input type="hidden" id="id_lng" name="longitude">
+      <input type="submit" value="Submit" />
+  </form>
+
+
+{% endblock %}
+
+{% block script %}
+{% load static %}
+<script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" type="text/javascript"></script>
+<script src="{% static 'js/map.js' %}"></script>
+
+{% endblock %}

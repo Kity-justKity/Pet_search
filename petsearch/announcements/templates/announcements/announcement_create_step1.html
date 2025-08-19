@@ -1,0 +1,14 @@
+{% extends "announcements/base.html" %}
+
+{% block content %}
+
+<p>Выберите тип животного:</p>
+<form action="{% url 'announcement-create-s2' %}" method="get">
+    <input type="hidden" name="type" value={{type}} />
+    <button type="submit" name="species" value=1>Кошка</button>
+    <button type="submit" name="species" value=2>Собака</button>
+    <button type="submit" name="species" value=3>Другое</button>
+</form>
+
+
+{% endblock %}

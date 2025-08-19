@@ -1,0 +1,13 @@
+{% extends "announcements/base.html" %}
+
+{% block content %}
+    {% if breed_list %}
+    <ul>
+      {% for breed in breed_list %}
+      <li>
+        <p>{{breed}}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+{% endblock %}

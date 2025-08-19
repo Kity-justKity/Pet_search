@@ -1,0 +1,39 @@
+{% extends "announcements/base.html" %}
+
+
+{% block sidebar %}
+<div class="sidebar-nav">
+    <form method="get">
+    {{ form.as_table }}
+    <button type="submit">Поиск</button>
+</form>
+</div>
+{% endblock %}
+
+
+{% block content %}
+    <h1>Найденные объявления</h1>
+
+    {% if announcement_list %}
+    <ul>
+
+      {% for announcement in announcement_list %}
+      <li>
+          <a href="{{ announcement.get_absolute_url }}">{{ announcement }}</a> ({{announcement.breed}})
+          <p>
+<!--              {% for photo in photos %}-->
+<!--              {% if photo.announcement.id == announcement.id %}-->
+<!--              <img src="{{ photo.image.url }}" >-->
+
+<!--              {% endif %}-->
+<!--              {% endfor %}-->
+              <img src="{{ announcement.photo_set.first.image.url }}"  height="400">
+          </p>
+      </li>
+      {% endfor %}
+
+    </ul>
+    {% else %}
+      <p>Объявлений нет</p>
+    {% endif %}
+{% endblock %}

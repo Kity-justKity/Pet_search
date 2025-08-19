@@ -1,0 +1,53 @@
+{% extends "announcements/base.html" %}
+
+{% block content %}
+  <form action="" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <table>
+      {{ form.as_table }}
+      </table>
+      <div id="map"></div>
+      <input type="hidden" id="id_lat" name="latitude" value={{announcement.lat}}>
+        <input type="hidden" id="id_lng" name="longitude" value={{announcement.lng}}>
+      <input type="submit" value="Submit" />
+  </form>
+
+
+{% endblock %}
+
+{% block script %}
+{% load static %}
+<script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" type="text/javascript"></script>
+<script>
+
+ymaps.ready(init);
+var myMap, myPlacemark;
+
+function init() {
+
+    var latitude = document.getElementById('id_lat').value;
+    var longitude = document.getElementById('id_lng').value;
+
+    myMap = new ymaps.Map("map", {
+        center: [latitude, longitude],
+        zoom: 10,
+        controls: ['geolocationControl', 'zoomControl', 'searchControl']
+    });
+
+    myPlacemark = new ymaps.Placemark(myMap.getCenter(), {}, {
+        preset: 'islands#icon',
+        iconColor: '#0095b6'
+    });
+    myMap.geoObjects.add(myPlacemark);
+
+
+    myMap.events.add('click', function (e) {
+        var coords = e.get('coords');
+        myPlacemark.geometry.setCoordinates(coords);
+        document.getElementById('id_lat').value = coords[0];
+        document.getElementById('id_lng').value = coords[1];
+    });
+}
+</script>
+
+{% endblock %}

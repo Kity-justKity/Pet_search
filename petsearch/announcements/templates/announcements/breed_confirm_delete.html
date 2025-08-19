@@ -1,0 +1,12 @@
+{% extends "announcements/base.html" %}
+
+{% block content %}
+  <h1>Удалить породу?</h1>
+
+  <p>Вы уверены что хотите удалить породу: {{ breed }}?</p>
+
+  <form action="" method="POST">
+    {% csrf_token %}
+    <input type="submit" value="Да, удалить." />
+  </form>
+{% endblock %}

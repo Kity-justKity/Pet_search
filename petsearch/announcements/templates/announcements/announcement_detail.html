@@ -1,0 +1,70 @@
+{% extends "announcements/base.html" %}
+
+
+
+{% block sidebar %}
+<ul class="sidebar-nav">
+    {% if user == announcement.creator %}
+  <li><a href="{% url 'announcement-update' announcement.id %}">Редактировать объявление</a></li>
+  <li><a href="{% url 'announcements-lost' %}">Удалить объявление</a></li>
+
+    {% else %}
+<!--     <li><a href="{% url 'login'%}?next={{request.path}}">Добавить объявление в закладки</a></li>-->
+    <form action="{% url 'add-bookmark' announcement.id%}" method="post">
+        {% csrf_token %}
+          <button type="submit" name="announcement_id" value={{announcement.id}}>Добавить объявление в закладки</button>
+        </form>
+    {% endif %}
+</ul>
+{% endblock %}
+
+
+{% block content %}
+<!--<p>{{announcement}}</p>-->
+<!--<p>{{announcement.type}}</p>-->
+<!--<p>{{announcement.creator}}</p>-->
+<!--<p>{{announcement.breed}}</p>-->
+<!--<p>{{announcement.gender}}</p>-->
+<!--<p>{{announcement.size}}</p>-->
+
+<p>{{announcement}}</p>
+<p>Животное найдено</p>
+<p>Вид - собака</p>
+<p>Порода - неизвестна</p>
+<p>Пол - мужской</p>
+<p>Основной цвет окраса шерсти - Белый</p>
+<p>Цвет окраса спины - Серый</p>
+<p>Размер - большой</p>
+{% for photo in announcement.photo_set.all %}
+
+<img src="{{ photo.image.url }}" width="400" height="400">
+{% endfor %}
+
+<!--{% for v in announcement.values %}-->
+
+<!--    <p>value - {{v}}</p>-->
+<!--{% endfor %}-->
+<!--  <p><strong>Summary:</strong> {{ book.summary }}</p>-->
+<!--  <p><strong>ISBN:</strong> {{ book.isbn }}</p>-->
+<!--  <p><strong>Language:</strong> {{ book.language }}</p>-->
+<!--  <p><strong>Genre:</strong> {{ genre }}</p>-->
+
+
+<!--    <ul>-->
+
+<!--      {% for doc_spec in doctor.doctorspeciality_set.all %}-->
+<!--      <li>-->
+<!--        <p>Специальность {{doc_spec.speciality.name}}. Услуги по данной специальности: </p>-->
+<!--          {% for doc_spec_serv in doc_spec.doctorspecialityservice_set.all %}-->
+
+<!--            <p>{{doc_spec_serv.service.name}}</p>-->
+<!--          {% endfor %}-->
+<!--        <form action="{% url 'make-appointment' %}" method="get">-->
+<!--          <button type="submit" name="doc_spec_id" value={{doc_spec.id}}>Записаться на прием</button>-->
+<!--        </form>-->
+<!--      </li>-->
+<!--      {% endfor %}-->
+
+<!--    </ul>-->
+
+{% endblock %}
